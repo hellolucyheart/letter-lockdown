@@ -166,6 +166,8 @@ document.addEventListener('keydown', (event) => {
     const hit = useHint(state);
     if (hit) sounds.hint();
     draw();
+  } else if (event.key === 'n' || event.key === 'N' || event.key === 'r' || event.key === 'R') {
+    beginRound();
   }
 });
 
