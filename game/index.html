@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Lockdown — crack the vault of words</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="masthead">
+    <div>
+      <h1>LETTER LOCKDOWN</h1>
+      <p class="tagline">Lock every letter by spelling words — before the vault seals shut.</p>
+    </div>
+    <button id="mute-button" class="chip-button" type="button">Sound: on</button>
+  </header>
+
+  <section class="hud" aria-label="Score and time">
+    <div class="hud-box"><span class="hud-label">Score</span><span class="hud-value" id="score">0</span></div>
+    <div class="hud-box"><span class="hud-label">Time</span><span class="hud-value" id="timer">3:00</span></div>
+    <div class="hud-box"><span class="hud-label">Letters left</span><span class="hud-value" id="letters-left">25</span></div>
+    <div class="hud-box"><span class="hud-label">Hints</span><span class="hud-value" id="hints-left">3</span></div>
+  </section>
+
+  <div class="layout">
+    <section class="board-panel">
+      <div id="board" class="board" role="grid" aria-label="Letter grid"></div>
+      <div class="word-bar">
+        <span id="current-word" class="current-word">—</span>
+        <button id="submit-button" class="action-button primary" type="button">Lock word ⏎</button>
+        <button id="clear-button" class="action-button" type="button">Clear ⌫</button>
+        <button id="hint-button" class="action-button" type="button">Hint (H)</button>
+      </div>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <aside class="side-panel">
+      <h2>Words found</h2>
+      <ul id="found-list" class="found-list"></ul>
+      <div class="rules-mini">
+        <h2>How to play</h2>
+        <ol>
+          <li>Tap letters that touch — up, down, sideways or diagonal.</li>
+          <li>Lock a real word of 3+ letters: its letters turn gold and can't be reused.</li>
+          <li>Rare letters pay more. Longer words pay a bonus.</li>
+          <li>Lock all 25 letters before the 3:00 clock runs out.</li>
+        </ol>
+        <p class="twist"><strong>The twist:</strong> every word spends its letters. A word that eats the letters another word needed can strand the board — plan the cover, not just the word.</p>
+      </div>
+      <button id="new-button" class="action-button" type="button">New board (N)</button>
+    </aside>
+  </div>
+
+  <div id="title-overlay" class="overlay">
+    <div class="overlay-card">
+      <h2 class="overlay-title">LETTER LOCKDOWN</h2>
+      <p class="overlay-sub">A word game about spending letters wisely.</p>
+      <p>A vault of 25 letters. A clock of 3 minutes. Spell words from letters that touch, and every word you lock spends its letters for good — gold, gone, unusable. Lock all 25 before the clock runs out and the vault cracks open.</p>
+      <ul class="howto">
+        <li><strong>Tap</strong> letters that touch (tap the last one again to undo).</li>
+        <li><strong>Enter</strong> locks the word — 3+ letters, in the dictionary.</li>
+        <li><strong>Rare letters</strong> (J, Q, X, Z) pay the most; long words pay a bonus.</li>
+        <li><strong>H</strong> spends a hint and lights up a word still hiding (3 per game).</li>
+        <li><strong>The twist:</strong> letters are spent, not reused. Cover the board, don't just chase long words — a stranded letter ends the run.</li>
+      </ul>
+      <p class="best-line"></p>
+      <button id="start-button" class="action-button primary big" type="button">Crack the vault</button>
+      <p class="keys">Mouse or touch to tap · Enter to lock · Backspace to clear · H for hint</p>
+    </div>
+  </div>
+
+  <div id="end-overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h2 class="end-title overlay-title"></h2>
+      <p class="end-detail overlay-sub"></p>
+      <div class="end-stats"></div>
+      <button id="again-button" class="action-button primary big" type="button">Play again</button>
+      <p class="keys">Press Enter or R to play again</p>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
